@@ -1,0 +1,25 @@
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.header,
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header {
+  justify-content: space-between;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: 4rem;
+  font-size: 0.875rem;
+}

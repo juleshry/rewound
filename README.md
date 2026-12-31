@@ -2,7 +2,7 @@
 
 Import your Netflix and Letterboxd history into Stremio.
 
-> **Status: planning.** There is nothing to use yet.
+> **Status: early development.** There is nothing to use yet.
 
 Rewound will be a free website that reads your Netflix and Letterboxd exports and adds them to your Stremio library. You will see a before / after comparison and approve it before anything is written.
 
@@ -39,6 +39,17 @@ Rewound is a one-time import, not a continuous sync. It is designed so that runn
 - Your export files are read in your browser and never uploaded. There is no backend, account or analytics.
 - Titles are sent to Stremio's catalog to find matches, and approved changes are sent to your Stremio account.
 - Rewound never asks for your Stremio, Netflix or Letterboxd password.
+
+## Development
+
+Needs Node 22.18 or later and [pnpm](https://pnpm.io).
+
+```bash
+pnpm install
+pnpm dev
+```
+
+`pnpm build` writes the static site to `dist/client`, and `pnpm preview` serves it with its content security policy.
 
 ## Disclaimer
 
