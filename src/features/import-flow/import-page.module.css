@@ -1,0 +1,36 @@
+/* A page sliding in from the right must not make the window scroll sideways. */
+.main {
+  overflow-x: clip;
+}
+
+.page[data-came] {
+  animation: fade-in 320ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-came="forward"] {
+    animation-name: fade-in, from-right;
+  }
+
+  .page[data-came="back"] {
+    animation-name: fade-in, from-left;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes from-right {
+  from {
+    transform: translateX(48px);
+  }
+}
+
+@keyframes from-left {
+  from {
+    transform: translateX(-48px);
+  }
+}

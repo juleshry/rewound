@@ -1,0 +1,58 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 28px;
+  border: 2px solid var(--green);
+  border-radius: 0;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.filled,
+.filled:hover {
+  background: var(--green);
+  color: var(--white);
+}
+
+.outlined,
+.outlined:hover {
+  background: transparent;
+  color: var(--green);
+}
+
+.text {
+  min-height: 44px;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font-size: 17px;
+  text-decoration: underline;
+}
+
+.text:hover {
+  color: var(--red-dark);
+}
+
+.wide {
+  width: 100%;
+}
+
+.button:disabled {
+  border-style: dashed;
+  background: transparent;
+  color: var(--green);
+  text-decoration: none;
+  cursor: not-allowed;
+}

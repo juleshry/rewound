@@ -1,0 +1,16 @@
+.wall {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.outline {
+  fill: none;
+  stroke: var(--green);
+  stroke-opacity: 0.55;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 16px;
+}

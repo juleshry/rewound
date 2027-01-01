@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 20px;
+  font-size: 17px;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.012em;
+  line-height: 1;
+  text-decoration: none;
+}

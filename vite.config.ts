@@ -16,7 +16,7 @@ export default defineConfig({
     },
     rules: {
       "react/react-in-jsx-scope": "off",
-      "import/no-unassigned-import": "off",
+      "typescript/consistent-return": "off",
       "vite-plus/prefer-vite-plus-imports": "error",
       "vite-plus/vitest-matcher-types": "error",
     },

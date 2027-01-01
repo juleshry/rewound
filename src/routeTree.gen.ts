@@ -9,19 +9,20 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as HelpRouteImport } from './routes/help'
+import { Route as R404RouteImport } from './routes/404'
+import { Route as SiteRouteImport } from './routes/_site'
 import { Route as ImportRouteImport } from './routes/import'
-import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SiteIndexRouteImport } from './routes/_site/index'
+import { Route as SiteHelpRouteImport } from './routes/_site/help'
+import { Route as SitePrivacyRouteImport } from './routes/_site/privacy'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const R404Route = R404RouteImport.update({
+  id: '/404',
+  path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HelpRoute = HelpRouteImport.update({
-  id: '/help',
-  path: '/help',
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImportRoute = ImportRouteImport.update({
@@ -29,60 +30,80 @@ const ImportRoute = ImportRouteImport.update({
   path: '/import',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrivacyRoute = PrivacyRouteImport.update({
+const SiteIndexRoute = SiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteHelpRoute = SiteHelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePrivacyRoute = SitePrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SiteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/help': typeof HelpRoute
+  '/404': typeof R404Route
+  '/': typeof SiteIndexRoute
   '/import': typeof ImportRoute
-  '/privacy': typeof PrivacyRoute
+  '/help': typeof SiteHelpRoute
+  '/privacy': typeof SitePrivacyRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/help': typeof HelpRoute
+  '/404': typeof R404Route
   '/import': typeof ImportRoute
-  '/privacy': typeof PrivacyRoute
+  '/help': typeof SiteHelpRoute
+  '/privacy': typeof SitePrivacyRoute
+  '/': typeof SiteIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/help': typeof HelpRoute
+  '/404': typeof R404Route
+  '/_site': typeof SiteRouteWithChildren
   '/import': typeof ImportRoute
-  '/privacy': typeof PrivacyRoute
+  '/_site/help': typeof SiteHelpRoute
+  '/_site/privacy': typeof SitePrivacyRoute
+  '/_site/': typeof SiteIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/help' | '/import' | '/privacy'
+  fullPaths: '/404' | '/' | '/import' | '/help' | '/privacy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/help' | '/import' | '/privacy'
-  id: '__root__' | '/' | '/help' | '/import' | '/privacy'
+  to: '/404' | '/import' | '/help' | '/privacy' | '/'
+  id:
+    | '__root__'
+    | '/404'
+    | '/_site'
+    | '/import'
+    | '/_site/help'
+    | '/_site/privacy'
+    | '/_site/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  HelpRoute: typeof HelpRoute
+  R404Route: typeof R404Route
+  SiteRoute: typeof SiteRouteWithChildren
   ImportRoute: typeof ImportRoute
-  PrivacyRoute: typeof PrivacyRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/404': {
+      id: '/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/help': {
-      id: '/help'
-      path: '/help'
-      fullPath: '/help'
-      preLoaderRoute: typeof HelpRouteImport
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/import': {
@@ -92,21 +113,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImportRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/privacy': {
-      id: '/privacy'
+    '/_site/': {
+      id: '/_site/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/help': {
+      id: '/_site/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof SiteHelpRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/privacy': {
+      id: '/_site/privacy'
       path: '/privacy'
       fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SitePrivacyRouteImport
+      parentRoute: typeof SiteRoute
     }
   }
 }
 
+interface SiteRouteChildren {
+  SiteHelpRoute: typeof SiteHelpRoute
+  SitePrivacyRoute: typeof SitePrivacyRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteHelpRoute: SiteHelpRoute,
+  SitePrivacyRoute: SitePrivacyRoute,
+  SiteIndexRoute: SiteIndexRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  HelpRoute: HelpRoute,
+  R404Route: R404Route,
+  SiteRoute: SiteRouteWithChildren,
   ImportRoute: ImportRoute,
-  PrivacyRoute: PrivacyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -57,4 +57,4 @@ Rewound is an unofficial tool, not affiliated with Stremio, Netflix or Letterbox
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The Bricolage Grotesque font is under the [SIL Open Font License](public/fonts/OFL.txt).

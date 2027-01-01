@@ -1,0 +1,27 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.nav a {
+  padding-block: 10px;
+}
+
+.main {
+  flex: 1;
+}
+
+.footer {
+  padding-block: 24px;
+  background: var(--green);
+  color: var(--pink-light);
+  font-size: 16px;
+  line-height: 1.5;
+}
