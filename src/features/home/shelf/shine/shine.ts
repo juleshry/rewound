@@ -13,7 +13,8 @@ const MAX_PIXEL_RATIO = 2
 
 /**
  * Light made of dots over the posters in `grid`: a beam across the shelf, and a glint on the
- * poster under the mouse. Nothing is drawn in between, or with reduced motion.
+ * poster under the mouse. Nothing is drawn in between, or with reduced motion. Motion that
+ * never stops would need a pause button.
  */
 export function createShine(canvas: HTMLCanvasElement, grid: HTMLElement): Shine {
   const context = canvas.getContext("2d")
