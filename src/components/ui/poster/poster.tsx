@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { isImdbId } from "#/matching/imdb-id.ts"
 import { DrawnPoster } from "./drawn-poster.tsx"
 import styles from "./poster.module.css"
 
@@ -8,7 +9,7 @@ interface PosterProps {
 
 /**
  * The real poster, over a drawn one that shows while it loads or if it fails.
- * It has no text alternative, so always put the title next to it.
+ * It has no text alternative, so put the title next to it unless it is only decoration.
  */
 export function Poster({ imdb_id }: PosterProps) {
   const [failed_id, setFailedId] = useState<string | null>(null)
@@ -29,8 +30,4 @@ export function Poster({ imdb_id }: PosterProps) {
       )}
     </div>
   )
-}
-
-function isImdbId(id: string): boolean {
-  return /^tt\d+$/.test(id)
 }

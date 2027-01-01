@@ -1,0 +1,142 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: clamp(44px, 5vw, 72px);
+}
+
+.shelf {
+  position: relative;
+}
+
+/* Wider than the posters, so that the light still covers one that grows at the edge. */
+.shine {
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  pointer-events: none;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.place {
+  --arrival: calc((var(--row, 0) * 5 + var(--column, 0)) * 40ms);
+
+  display: grid;
+}
+
+/* The poster lands on top of its outline. */
+.place > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.outline {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.empty {
+  opacity: 0;
+}
+
+.empty,
+.kept,
+.added {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+/* Posters arrive in reading order. The prerendered page holds the first frame until it's seen. */
+.added {
+  animation: fade-in 420ms var(--ease-out) backwards paused;
+  animation-delay: var(--arrival);
+}
+
+.seen .added {
+  animation-play-state: running;
+}
+
+.place:nth-child(5n + 2) {
+  --column: 1;
+}
+
+.place:nth-child(5n + 3) {
+  --column: 2;
+}
+
+.place:nth-child(5n + 4) {
+  --column: 3;
+}
+
+.place:nth-child(5n + 5) {
+  --column: 4;
+}
+
+.place:nth-child(n + 6) {
+  --row: 1;
+}
+
+.place:nth-child(n + 11) {
+  --row: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .added {
+    animation-name: fade-in, settle;
+  }
+
+  .empty {
+    transform: scale(0.94);
+  }
+}
+
+/* The place takes the hover and stays still, so the edges don't flicker. */
+@media (hover: hover) and (pointer: fine) {
+  .place:hover > .empty {
+    opacity: 0.5;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .place:hover > .kept,
+  .place:hover > .added {
+    transform: scale(1.06);
+  }
+}
+
+@media (scripting: none) {
+  .added {
+    animation: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(10%) scale(0.94);
+  }
+}

@@ -11,6 +11,7 @@
     "dev": "vp dev",
     "build": "vp build && node scripts/write-headers.ts",
     "preview": "vp preview --config vite.preview.config.ts",
+    "trending": "node scripts/write-trending.ts",
     "test": "vp test run",
     "typecheck": "tsc",
     "lint": "vp lint --deny-warnings",

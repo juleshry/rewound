@@ -1,0 +1,10 @@
+.promises {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 32px 48px;
+  padding-block: 48px;
+}
+
+.promises h3 {
+  margin-bottom: 8px;
+}
