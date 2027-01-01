@@ -1,0 +1,19 @@
+.comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px 56px;
+  padding-block: 48px 56px;
+}
+
+.advice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+@media (max-width: 840px) {
+  .comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
