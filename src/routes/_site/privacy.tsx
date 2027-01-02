@@ -1,29 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { PageIntro } from "../../components/layout/page-intro/page-intro.tsx"
-import { Prose } from "../../components/layout/prose/prose.tsx"
+import { PrivacyPage } from "../../features/privacy/privacy-page.tsx"
 
 export const Route = createFileRoute("/_site/privacy")({
-  head: () => ({ meta: [{ title: "Privacy | Rewound" }] }),
+  head: () => ({
+    meta: [
+      { title: "Privacy | Rewound" },
+      {
+        name: "description",
+        content:
+          "What stays on your device, what is sent to Stremio, and how to check it in the code.",
+      },
+    ],
+  }),
   component: PrivacyPage,
 })
-
-function PrivacyPage() {
-  return (
-    <>
-      <PageIntro title="Privacy" />
-      <Prose>
-        <ul>
-          <li>
-            Your export files are read in your browser and never uploaded. There is no backend,
-            account or analytics.
-          </li>
-          <li>
-            Titles are sent to Stremio's catalog to find matches, and approved changes are sent to
-            your Stremio account.
-          </li>
-          <li>Rewound never asks for your Stremio, Netflix or Letterboxd password.</li>
-        </ul>
-      </Prose>
-    </>
-  )
-}
